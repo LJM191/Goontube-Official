@@ -11,7 +11,7 @@ import { QueryErrorState } from "@/components/stream/QueryErrorState";
 import { APP_NAME } from "@/lib/config";
 
 export const Route = createFileRoute("/community/thread/$id")({
-  head: () => ({ meta: [{ title: "Discussion — Goontube" }] }),
+  head: () => ({ meta: [{ title: `Discussion — ${APP_NAME}` }] }),
   component: ThreadPage,
 });
 

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/account")({
 });
 
 function AccountPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { data } = useMe();
   const navigate = useNavigate();
   const name = data?.channel?.name ?? data?.profile?.pseudo ?? (typeof user?.user_metadata?.["full_name"] === "string" ? user.user_metadata["full_name"] : null) ?? user?.email?.split("@")[0] ?? "Mon compte";
@@ -30,6 +30,7 @@ function AccountPage() {
     toast.success("Export préparé.");
   }
 
+  if (authLoading) return <div className="p-8 text-center text-muted-foreground">Chargement…</div>;
   if (!user) return <div className="mx-auto max-w-xl rounded-2xl border border-edge/50 p-6"><h1 className="text-xl font-semibold">Connecte-toi pour gérer ton compte</h1><Link to="/auth" className="mt-4 inline-flex rounded-full bg-glow px-4 py-2 text-sm font-semibold text-primary-foreground">Se connecter</Link></div>;
 
   return (

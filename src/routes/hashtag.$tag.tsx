@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { VideoGrid } from "@/components/stream/VideoCard";
 import { EmptyState } from "@/components/stream/EmptyState";
-import type { VideoCardData } from "@/lib/videos";
+import { VIDEO_SELECT, type VideoCardData } from "@/lib/videos";
 import { APP_NAME } from "@/lib/config";
 
 export const Route = createFileRoute("/hashtag/$tag")({
@@ -24,15 +24,20 @@ function HashtagPage() {
     queryKey: ["hashtag", tag],
     enabled: !!tag,
     queryFn: async () => {
+      const pattern = '"%#' + tag.replace(/["\\%_]/g, "") + '%"';
       const { data, error } = await supabase
         .from("videos")
-        .select("id,title,thumbnail_path,duration_seconds,view_count,created_at,is_live,visibility,channel:channels!inner(id,handle,name,avatar_path,verified),tags")
+        .select(`${VIDEO_SELECT},description`)
         .eq("visibility", "public")
-        .contains("tags", [tag])
+        .or(`title.ilike.${pattern},description.ilike.${pattern}`)
         .order("created_at", { ascending: false })
-        .limit(48);
+        .limit(100);
       if (error) throw error;
-      return (data ?? []) as unknown as VideoCardData[];
+      // ilike also matches longer tags (#chat in #chaton): keep whole tags only.
+      const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const wholeTag = new RegExp(`#${escaped}(?![\\p{L}\\p{N}_-])`, "iu");
+      const rows = (data ?? []) as unknown as Array<VideoCardData & { description: string | null }>;
+      return rows.filter((video) => wholeTag.test(`${video.title} ${video.description ?? ""}`));
     },
   });
 

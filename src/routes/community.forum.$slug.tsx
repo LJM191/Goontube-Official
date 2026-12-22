@@ -13,7 +13,7 @@ import { QueryErrorState } from "@/components/stream/QueryErrorState";
 import { APP_NAME } from "@/lib/config";
 
 export const Route = createFileRoute("/community/forum/$slug")({
-  head: () => ({ meta: [{ title: "Communauté — Goontube" }] }),
+  head: () => ({ meta: [{ title: `Communauté — ${APP_NAME}` }] }),
   component: ForumPage,
 });
 

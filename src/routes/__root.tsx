@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/hooks/use-auth";
@@ -66,7 +66,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Retour à l’accueil
           </a>
         </div>
       </div>
@@ -108,10 +108,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Runs before first paint to avoid a flash of the light theme or of the age dialog.
+const BOOT_SCRIPT = `(function(){var c=document.documentElement.classList;try{if(sessionStorage.getItem("goontube-age-welcome-dismissed")==="1")c.add("age-ok")}catch(e){}try{var p=JSON.parse(localStorage.getItem("goontube-preferences-v1")||"null");c.toggle("dark",!p||p.theme!=="Clair")}catch(e){c.add("dark")}})()`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -124,16 +128,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem("goontube-preferences-v1");
-      const theme = stored ? JSON.parse(stored).theme : "Sombre";
-      document.documentElement.classList.toggle("dark", theme !== "Clair");
-    } catch {
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

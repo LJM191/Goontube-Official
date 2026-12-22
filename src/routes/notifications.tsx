@@ -38,7 +38,7 @@ function notificationCopy(type: string) {
 }
 
 function NotificationsPage() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const qc = useQueryClient();
   const [filter, setFilter] = useState<"all" | "unread">("all");
   const { data, isLoading, isError, refetch } = useQuery({
@@ -95,6 +95,7 @@ function NotificationsPage() {
     toast.success("Toutes les notifications sont marquées comme lues.");
   }
 
+  if (authLoading) return <div className="p-8 text-center text-muted-foreground">Chargement…</div>;
   if (!user) return <div className="mx-auto max-w-2xl rounded-2xl border border-edge/50 p-6 text-center"><Bell className="mx-auto size-8 text-glow" /><h1 className="mt-3 text-xl font-semibold">Connectez-vous pour voir vos notifications</h1><Link to="/auth" className="mt-4 inline-flex rounded-full bg-glow px-5 py-2.5 text-sm font-semibold text-primary-foreground">Se connecter</Link></div>;
 
   return (
