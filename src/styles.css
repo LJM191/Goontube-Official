@@ -193,6 +193,39 @@ html:not(.dark) {
   transition: background-color 150ms;
 }
 
+/* Defer off-screen video-card rendering on desktop to reduce layout and paint work in long feeds. */
+@media (min-width: 1024px) {
+  .video-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 360px;
+  }
+}
+
+/* Use the visible viewport on mobile browsers with expanding/collapsing browser chrome. */
+.app-shell {
+  min-height: 100vh;
+}
+.app-main {
+  min-height: calc(100vh - 12rem);
+}
+@supports (min-height: 100dvh) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+  .app-main {
+    min-height: calc(100dvh - 12rem);
+  }
+}
+
+/* Reduce expensive glass blur on phones while keeping the same visual treatment. */
+@media (max-width: 767px) {
+  .glass-bar,
+  .glass-side {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
