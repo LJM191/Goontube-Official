@@ -85,6 +85,7 @@ export function VideoPlayer({ src, poster, title, autoPlay = true, sources = [],
   useEffect(() => {
     setActiveSrc(src);
     setSelectedQuality("auto");
+    setPlaybackError(false);
   }, [src]);
 
   useEffect(() => {
@@ -363,6 +364,7 @@ export function VideoPlayer({ src, poster, title, autoPlay = true, sources = [],
         preload="metadata"
         className="size-full touch-manipulation object-contain"
         onClick={togglePlay}
+        onError={() => setPlaybackError(true)}
       >
         {(Array.isArray(subtitleSources) ? subtitleSources : []).filter((track) => track && track.src && track.language).map((track, index) => (
           <track key={`${track.language}-${index}`} kind={track.kind ?? "subtitles"} src={track.src} srcLang={track.language} label={track.label || track.language} />

@@ -2,7 +2,7 @@ import type { FFmpeg } from "@ffmpeg/ffmpeg";
 import { MAX_VIDEO_UPLOAD_BYTES, shouldCompressVideo } from "@/lib/video-upload-limits";
 
 export { MAX_VIDEO_UPLOAD_BYTES };
-const CORE_BASE_URL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+const CORE_BASE_URL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm";
 const ENGINE_FETCH_TIMEOUT_MS = 45_000;
 const METADATA_TIMEOUT_MS = 20_000;
 

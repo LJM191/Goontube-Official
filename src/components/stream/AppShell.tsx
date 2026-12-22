@@ -36,14 +36,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const NAV = [
-  { to: "/", label: "Accueil", icon: Home },
-  { to: "/explore", label: "Explorer", icon: Compass },
-  { to: "/subscriptions", label: "Abonnements", icon: Tv },
-  { to: "/library", label: "Bibliothèque", icon: Library },
-  { to: "/history", label: "Historique", icon: Clock },
-] as const;
-
 export function Logo() {
   return (
     <Link to="/" aria-label={`${APP_NAME} — Accueil`} className="flex shrink-0 items-center">
@@ -324,6 +316,12 @@ function UserMenu() {
         <DropdownMenuSeparator />
         <DropdownMenuItem className="gap-3 px-4 py-2.5" onClick={() => navigate({ to: "/studio" })}>
           <Monitor className="size-4" /> GoonTube Studio
+        </DropdownMenuItem>
+        <DropdownMenuItem className="gap-3 px-4 py-2.5" onClick={() => navigate({ to: "/library" })}>
+          <Library className="size-4" /> Bibliothèque
+        </DropdownMenuItem>
+        <DropdownMenuItem className="gap-3 px-4 py-2.5" onClick={() => navigate({ to: "/history" })}>
+          <Clock className="size-4" /> Historique
         </DropdownMenuItem>
         <DropdownMenuItem className="gap-3 px-4 py-2.5" onClick={() => navigate({ to: "/confidentialite" })}>
           <ShieldCheck className="size-4" /> Vos données sur GoonTube

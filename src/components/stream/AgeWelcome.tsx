@@ -15,7 +15,9 @@ const AGES = [
 const ADULT_AGES = new Set(["18 à 25 ans", "26 à 49 ans", "50 à 127 ans"]);
 
 export function AgeWelcome() {
-  const [open, setOpen] = useState(false);
+  // Rendered open so the server HTML already covers the page; the head script in
+  // __root.tsx hides it before first paint when this session already confirmed.
+  const [open, setOpen] = useState(true);
   const [ageError, setAgeError] = useState(false);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export function AgeWelcome() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center bg-black/75 p-4 backdrop-blur-md">
+    <div className="age-gate fixed inset-0 z-[100] grid place-items-center bg-black/75 p-4 backdrop-blur-md">
       <div
         role="dialog"
         aria-modal="true"

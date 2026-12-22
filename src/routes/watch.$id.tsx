@@ -198,6 +198,7 @@ function UpNext({ currentId }: { currentId: string }) {
 function Watch() {
   const { id } = Route.useParams();
   const qc = useQueryClient();
+  const { user } = useAuth();
   const [expanded, setExpanded] = useState(false);
   const [cinema, setCinema] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -264,6 +265,17 @@ function Watch() {
     return () => { cancelled = true; };
   }, [video?.id, reportQualifiedView]);
 
+  useEffect(() => {
+    if (!user?.id || !video?.id) return;
+    void supabase
+      .from("watch_history")
+      .upsert({ user_id: user.id, video_id: video.id, watched_at: new Date().toISOString() })
+      .then(({ error }) => {
+        if (error) console.error("watch_history", error.message);
+        else void qc.invalidateQueries({ queryKey: ["history", user.id] });
+      });
+  }, [user?.id, video?.id, qc]);
+
   if (isLoading)
     return (
       <div className="max-w-5xl">
@@ -280,7 +292,7 @@ function Watch() {
       <div className="min-w-0">
         <div className={cinema ? "overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-edge/40" : "mx-auto max-w-5xl overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-edge/40"}>
           {src ? (
-            <VideoPlayer src={src} poster={poster} title={video.title} sources={video.quality_sources ?? []} subtitleSources={video.subtitle_tracks ?? []} theaterMode={cinema} onToggleTheaterMode={() => setCinema((value) => !value)} onQualifiedView={reportQualifiedView} />
+            <VideoPlayer key={video.id} src={src} poster={poster} title={video.title} sources={video.quality_sources ?? []} subtitleSources={video.subtitle_tracks ?? []} theaterMode={cinema} onToggleTheaterMode={() => setCinema((value) => !value)} onQualifiedView={reportQualifiedView} />
           ) : (
             <div className="aspect-video w-full animate-pulse bg-frost" />
           )}

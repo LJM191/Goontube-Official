@@ -11,10 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as CommunityRouteImport } from './routes/community'
+import { Route as CguRouteImport } from './routes/cgu'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as CreditsRouteImport } from './routes/credits'
 import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ShortsRouteImport } from './routes/shorts'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
@@ -22,6 +29,7 @@ import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedSubscriptionsRouteImport } from './routes/_authenticated/subscriptions'
 import { Route as AuthenticatedUploadRouteImport } from './routes/_authenticated/upload'
 import { Route as CHandleRouteImport } from './routes/c.$handle'
+import { Route as CommunityIndexRouteImport } from './routes/community.index'
 import { Route as HashtagTagRouteImport } from './routes/hashtag.$tag'
 import { Route as ProfileUsernameRouteImport } from './routes/profile.$username'
 import { Route as WatchIdRouteImport } from './routes/watch.$id'
@@ -37,14 +45,29 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CommunityRoute = CommunityRouteImport.update({
-  id: '/community',
-  path: '/community',
+const CguRoute = CguRouteImport.update({
+  id: '/cgu',
+  path: '/cgu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreditsRoute = CreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -52,9 +75,29 @@ const ExploreRoute = ExploreRouteImport.update({
   path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShortsRoute = ShortsRouteImport.update({
@@ -93,6 +136,11 @@ const CHandleRoute = CHandleRouteImport.update({
   path: '/c/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityIndexRoute = CommunityIndexRouteImport.update({
+  id: '/community/',
+  path: '/community/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HashtagTagRoute = HashtagTagRouteImport.update({
   id: '/hashtag/$tag',
   path: '/hashtag/$tag',
@@ -109,22 +157,29 @@ const WatchIdRoute = WatchIdRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityForumSlugRoute = CommunityForumSlugRouteImport.update({
-  id: '/forum/$slug',
-  path: '/forum/$slug',
-  getParentRoute: () => CommunityRoute,
+  id: '/community/forum/$slug',
+  path: '/community/forum/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityThreadIdRoute = CommunityThreadIdRouteImport.update({
-  id: '/thread/$id',
-  path: '/thread/$id',
-  getParentRoute: () => CommunityRoute,
+  id: '/community/thread/$id',
+  path: '/community/thread/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
-  '/community': typeof CommunityRouteWithChildren
+  '/cgu': typeof CguRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/credits': typeof CreditsRoute
   '/explore': typeof ExploreRoute
+  '/feedback': typeof FeedbackRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/notifications': typeof NotificationsRoute
   '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
   '/shorts': typeof ShortsRoute
   '/studio': typeof StudioRoute
   '/history': typeof AuthenticatedHistoryRoute
@@ -135,15 +190,23 @@ export interface FileRoutesByFullPath {
   '/hashtag/$tag': typeof HashtagTagRoute
   '/profile/$username': typeof ProfileUsernameRoute
   '/watch/$id': typeof WatchIdRoute
+  '/community/': typeof CommunityIndexRoute
   '/community/forum/$slug': typeof CommunityForumSlugRoute
   '/community/thread/$id': typeof CommunityThreadIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
-  '/community': typeof CommunityRouteWithChildren
+  '/cgu': typeof CguRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/credits': typeof CreditsRoute
   '/explore': typeof ExploreRoute
+  '/feedback': typeof FeedbackRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/notifications': typeof NotificationsRoute
   '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
   '/shorts': typeof ShortsRoute
   '/studio': typeof StudioRoute
   '/history': typeof AuthenticatedHistoryRoute
@@ -154,6 +217,7 @@ export interface FileRoutesByTo {
   '/hashtag/$tag': typeof HashtagTagRoute
   '/profile/$username': typeof ProfileUsernameRoute
   '/watch/$id': typeof WatchIdRoute
+  '/community': typeof CommunityIndexRoute
   '/community/forum/$slug': typeof CommunityForumSlugRoute
   '/community/thread/$id': typeof CommunityThreadIdRoute
 }
@@ -161,10 +225,17 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
-  '/community': typeof CommunityRouteWithChildren
+  '/cgu': typeof CguRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/credits': typeof CreditsRoute
   '/explore': typeof ExploreRoute
+  '/feedback': typeof FeedbackRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/notifications': typeof NotificationsRoute
   '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
   '/shorts': typeof ShortsRoute
   '/studio': typeof StudioRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
@@ -175,6 +246,7 @@ export interface FileRoutesById {
   '/hashtag/$tag': typeof HashtagTagRoute
   '/profile/$username': typeof ProfileUsernameRoute
   '/watch/$id': typeof WatchIdRoute
+  '/community/': typeof CommunityIndexRoute
   '/community/forum/$slug': typeof CommunityForumSlugRoute
   '/community/thread/$id': typeof CommunityThreadIdRoute
 }
@@ -182,10 +254,17 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/auth'
-    | '/community'
+    | '/cgu'
+    | '/confidentialite'
+    | '/credits'
     | '/explore'
+    | '/feedback'
+    | '/mentions-legales'
+    | '/notifications'
     | '/search'
+    | '/settings'
     | '/shorts'
     | '/studio'
     | '/history'
@@ -196,15 +275,23 @@ export interface FileRouteTypes {
     | '/hashtag/$tag'
     | '/profile/$username'
     | '/watch/$id'
+    | '/community/'
     | '/community/forum/$slug'
     | '/community/thread/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
     | '/auth'
-    | '/community'
+    | '/cgu'
+    | '/confidentialite'
+    | '/credits'
     | '/explore'
+    | '/feedback'
+    | '/mentions-legales'
+    | '/notifications'
     | '/search'
+    | '/settings'
     | '/shorts'
     | '/studio'
     | '/history'
@@ -215,16 +302,24 @@ export interface FileRouteTypes {
     | '/hashtag/$tag'
     | '/profile/$username'
     | '/watch/$id'
+    | '/community'
     | '/community/forum/$slug'
     | '/community/thread/$id'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/account'
     | '/auth'
-    | '/community'
+    | '/cgu'
+    | '/confidentialite'
+    | '/credits'
     | '/explore'
+    | '/feedback'
+    | '/mentions-legales'
+    | '/notifications'
     | '/search'
+    | '/settings'
     | '/shorts'
     | '/studio'
     | '/_authenticated/history'
@@ -235,6 +330,7 @@ export interface FileRouteTypes {
     | '/hashtag/$tag'
     | '/profile/$username'
     | '/watch/$id'
+    | '/community/'
     | '/community/forum/$slug'
     | '/community/thread/$id'
   fileRoutesById: FileRoutesById
@@ -242,16 +338,26 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AccountRoute: typeof AccountRoute
   AuthRoute: typeof AuthRoute
-  CommunityRoute: typeof CommunityRouteWithChildren
+  CguRoute: typeof CguRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  CreditsRoute: typeof CreditsRoute
   ExploreRoute: typeof ExploreRoute
+  FeedbackRoute: typeof FeedbackRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
+  NotificationsRoute: typeof NotificationsRoute
   SearchRoute: typeof SearchRoute
+  SettingsRoute: typeof SettingsRoute
   ShortsRoute: typeof ShortsRoute
   StudioRoute: typeof StudioRoute
   CHandleRoute: typeof CHandleRoute
   HashtagTagRoute: typeof HashtagTagRoute
   ProfileUsernameRoute: typeof ProfileUsernameRoute
   WatchIdRoute: typeof WatchIdRoute
+  CommunityIndexRoute: typeof CommunityIndexRoute
+  CommunityForumSlugRoute: typeof CommunityForumSlugRoute
+  CommunityThreadIdRoute: typeof CommunityThreadIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -270,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -277,11 +390,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/community': {
-      id: '/community'
-      path: '/community'
-      fullPath: '/community'
-      preLoaderRoute: typeof CommunityRouteImport
+    '/cgu': {
+      id: '/cgu'
+      path: '/cgu'
+      fullPath: '/cgu'
+      preLoaderRoute: typeof CguRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/credits': {
+      id: '/credits'
+      path: '/credits'
+      fullPath: '/credits'
+      preLoaderRoute: typeof CreditsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -291,11 +418,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shorts': {
@@ -347,6 +502,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community/': {
+      id: '/community/'
+      path: '/community'
+      fullPath: '/community/'
+      preLoaderRoute: typeof CommunityIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hashtag/$tag': {
       id: '/hashtag/$tag'
       path: '/hashtag/$tag'
@@ -370,17 +532,17 @@ declare module '@tanstack/react-router' {
     }
     '/community/forum/$slug': {
       id: '/community/forum/$slug'
-      path: '/forum/$slug'
+      path: '/community/forum/$slug'
       fullPath: '/community/forum/$slug'
       preLoaderRoute: typeof CommunityForumSlugRouteImport
-      parentRoute: typeof CommunityRoute
+      parentRoute: typeof rootRouteImport
     }
     '/community/thread/$id': {
       id: '/community/thread/$id'
-      path: '/thread/$id'
+      path: '/community/thread/$id'
       fullPath: '/community/thread/$id'
       preLoaderRoute: typeof CommunityThreadIdRouteImport
-      parentRoute: typeof CommunityRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -402,33 +564,29 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface CommunityRouteChildren {
-  CommunityForumSlugRoute: typeof CommunityForumSlugRoute
-  CommunityThreadIdRoute: typeof CommunityThreadIdRoute
-}
-
-const CommunityRouteChildren: CommunityRouteChildren = {
-  CommunityForumSlugRoute: CommunityForumSlugRoute,
-  CommunityThreadIdRoute: CommunityThreadIdRoute,
-}
-
-const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
-  CommunityRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AccountRoute: AccountRoute,
   AuthRoute: AuthRoute,
-  CommunityRoute: CommunityRouteWithChildren,
+  CguRoute: CguRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  CreditsRoute: CreditsRoute,
   ExploreRoute: ExploreRoute,
+  FeedbackRoute: FeedbackRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
+  NotificationsRoute: NotificationsRoute,
   SearchRoute: SearchRoute,
+  SettingsRoute: SettingsRoute,
   ShortsRoute: ShortsRoute,
   StudioRoute: StudioRoute,
   CHandleRoute: CHandleRoute,
   HashtagTagRoute: HashtagTagRoute,
   ProfileUsernameRoute: ProfileUsernameRoute,
   WatchIdRoute: WatchIdRoute,
+  CommunityIndexRoute: CommunityIndexRoute,
+  CommunityForumSlugRoute: CommunityForumSlugRoute,
+  CommunityThreadIdRoute: CommunityThreadIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

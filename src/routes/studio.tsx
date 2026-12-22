@@ -77,8 +77,11 @@ function VideoManagerRow({ video, userId, channel }: { video: ManagedVideo; user
     if (!window.confirm(`Supprimer définitivement « ${video.title} » ? Cette action ne peut pas être annulée.`)) return;
     setBusy(true);
     try {
-      const { error } = await supabase.from("videos").delete().eq("id", video.id).eq("channel_id", channel.id);
+      const { data: removed, error } = await supabase.from("videos").delete().eq("id", video.id).eq("channel_id", channel.id).select("video_url,thumbnail_url").maybeSingle();
       if (error) throw error;
+      // Best effort: the row is gone, so also free the stored files.
+      if (removed?.video_url) await supabase.storage.from("videos").remove([removed.video_url]);
+      if (removed?.thumbnail_url) await supabase.storage.from("thumbnails").remove([removed.thumbnail_url]);
       toast.success("Vidéo supprimée.");
       await qc.invalidateQueries();
     } catch (error) {
@@ -97,7 +100,7 @@ function VideoManagerRow({ video, userId, channel }: { video: ManagedVideo; user
         <div className="min-w-0 flex-1">
           <Link to="/watch/$id" params={{ id: video.id }} className="line-clamp-2 text-sm font-semibold hover:underline sm:text-base">{video.title}</Link>
           <p className="mt-1 text-xs text-faint">{timeAgo(video.created_at)} · {video.visibility === "public" ? "Publique" : video.visibility === "unlisted" ? "Non répertoriée" : "Privée"}</p>
-          <p className="mt-1 text-xs text-muted-foreground">{formatViews(video.view_count ?? 0)} vues · {formatCount(video.like_count ?? 0)} J’aime · {formatCount(video.comment_count ?? 0)} commentaires</p>
+          <p className="mt-1 text-xs text-muted-foreground">{formatViews(video.view_count ?? 0)} · {formatCount(video.like_count ?? 0)} J’aime · {formatCount(video.comment_count ?? 0)} commentaires</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={() => setEditing((value) => !value)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-panel px-3 py-1.5 text-xs font-medium ring-1 ring-edge/50 hover:bg-frost">
               {editing ? <X className="size-3.5" /> : <Pencil className="size-3.5" />}{editing ? "Fermer" : "Modifier"}
@@ -122,7 +125,7 @@ function VideoManagerRow({ video, userId, channel }: { video: ManagedVideo; user
 }
 
 function Studio() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const qc = useQueryClient();
   const [moderatingId, setModeratingId] = useState<string | null>(null);
   const { data: channel, isLoading, isError: channelError, refetch: refetchChannel } = useQuery({
@@ -192,6 +195,7 @@ function Studio() {
     }
   }
 
+  if (authLoading) return <div className="p-8 text-muted-foreground">Chargement du Studio…</div>;
   if (!user) return <EmptyState title="Connectez-vous" text="Le Studio est réservé aux créateurs." />;
   if (isLoading) return <div className="p-8 text-muted-foreground">Chargement du Studio…</div>;
   if (channelError) return <QueryErrorState title="Impossible de charger le Studio" onRetry={() => void refetchChannel()} />;

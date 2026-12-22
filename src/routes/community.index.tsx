@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CommunityMedia } from "@/components/stream/CommunityMedia";
 import { APP_NAME } from "@/lib/config";
 
-export const Route = createFileRoute("/community")({
+export const Route = createFileRoute("/community/")({
   head: () => ({ meta: [{ title: `Communauté — ${APP_NAME}` }] }),
   component: CommunityPage,
 });

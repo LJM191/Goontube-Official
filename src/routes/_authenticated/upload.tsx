@@ -261,7 +261,8 @@ function Upload() {
           description: description.trim() || "",
           video_url: videoPath,
           thumbnail_url: thumbPath,
-          duration_seconds: Math.round(probe?.duration ?? 0),
+          // Unknown duration stays null so views can still be counted.
+          duration_seconds: probe?.duration ? Math.floor(probe.duration) : null,
           category_id: null,
           visibility,
         })
